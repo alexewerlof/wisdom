@@ -1,0 +1,29 @@
+# The 7 Levels of AI Fluency & Hiring Assessment Guide
+
+> *"The core transition occurs at Level 4, where the practitioner stops trying to 'prompt' their way out of problems and starts using code to manage the AI's stochastic nature."* — Alex Ewerlöf
+
+Because AI acts as a force multiplier, impact grows **logarithmically** across levels — from individual convenience at Level 1–2 to hundreds of millions of users at Level 6–7.
+
+---
+
+## 1. The 7-Level Capability & Hiring Matrix
+
+| Level | Title | Core Mental Model & Skillset | Red Flags / Limitations | Hiring Assessment Criteria |
+| --- | --- | --- | --- | --- |
+| **1** | **Casual Consumer** | One-shot/few-shot chat for low-stakes emails or simple search; driven by hype, curiosity ("magic box"), or FOMO. | **Anthropomorphizes AI** (*"don't be stupid"*, *"you hurt my feelings"*), falls for sycophancy, misses hallucinations, passes raw AI slop as own work. **High career-risk zone for pure knowledge work.** | **Not hireable for AI skills.** For non-AI roles, assess **unlearning attitude**: *"What is your learning style & optimal learning setup?"* Pass on dogmatic AI-haters. |
+| **2** | **Prompt Coder** *(not "Engineer")* | Heavy daily user across chat & local tools (Ollama/Jan); role prompting, CoT, delimiters, JSON outputs, Gems/Projects, prompt libraries, 1-off vibe POCs. Sees AI as a flawed power tool, not a person. | Individual-only gains; outputs look polished to non-experts but are brittle under expert scrutiny; mistakes bag-of-prompt-tricks for engineering. | Still rarely moves business needle alone; avoid hiring as production AI builders. |
+| **3** | **Context Developer** | Treats model quality as a function of **working memory** ("shit in, shit out"). Understands MoE/MoA/RLM/MCP/Skills/RAG at implementation level; grounds outputs, prevents context rot, compares models (Opus vs. Sonnet vs. Haiku) by measured ROI, builds automation (n8n) & functional vibe apps beyond self. | Still focused on individual/workflow productivity rather than hardened production multi-tenant services. | **Minimum bar for AI-impacted knowledge work.** Ask: *"What are your favorite AI tools — and what are their **limitations**?"* Probe context-length workarounds and session/system memory design at company scale. |
+| **4** | **AI Component Engineer** *(Quotes off!)* | **Production inflection point.** Wraps *one* stochastic AI component in a deterministic software **harness** (30 patterns, context compression, recursive calls, automated evals, PEFT/fine-tuning, distillation, security sandboxing). Distinguishes ***can* vs. *should*** using ROI & NFRs. | Focused on taming one component/runtime rather than multi-agent emergent system-of-systems trade-offs. | **Modified System Design (Harness Focus):** Design a deterministic harness (RAG, classifiers, templates, memory, custom code) to make one probabilistic component reliable across security, latency, reliability, and cost. |
+| **5** | **AI System Architect** | Designs multi-component/multi-agent systems where **fitting parts** and containing **emergent properties** dominate. Designs HIL workflows without **approval fatigue**. Hands-on reasoning, measurement (consumer SLIs/Lagom SLOs), and data-driven improvement (not just coding, which is commoditized). | **Ivory Tower AI Architect trap:** hands-off governance lovers who rebrand old ITA habits with AI buzzwords. *Don't confuse confidence for competence.* | **End-to-End System Design (NFRs & Emergence):** Multi-agent harnessing with code, Evals, Inference Orchestration, Quantization/LoRA/Distillation, cost trade-offs, QA beyond Evals/HIL, and consumer-facing **SLIs**. |
+| **6** | **AI Platformizer** | Frontier-lab & global-tech infra builders making AI accessible, fast, aligned, and sovereign across regions for B2C/B2B and L4–L5 devs. Mastery of H100/Ascend hardware, distributed inference, fine-tuning at scale, middleware. **100× salary multiplier.** | Ultra-scarce talent with huge leverage; bad interview loops scare them off. | **Peer-Level Trade-Off Deep Dive:** Past platforms built, data behind velocity-vs-safety trade-offs, alignment approach, scaling economics, and monetization/GTM ideas. |
+| **7** | **AI Pioneer** | Elite lab/academic researchers defining new architectures, loss functions, training paradigms, and AGI alignment/safety (*what comes after LLMs?*). | Priced in the billions (acqui-hire / lab-founder tier); mismatched for ordinary product companies. | Replaced by track record and executive/M&A negotiation — not standard interview loops. |
+
+---
+
+## 2. Diagnosing Org-Wide Fluency Mismatches
+
+Use the 7 levels to decode four recurring organizational dysfunctions:
+1. **The "Rub AI on Every Surface" Friction:** A **Level 1 PM or Executive** reads LinkedIn hype and demands chatboxes everywhere, frustrating **Level 4–5 Engineers** who see negative ROI and security liability. *Fix:* Align leadership to Level 3 ROI/limitation literacy before greenlighting AI bets.
+2. **The Senior Unlearning Bottleneck:** Experienced engineers often stall at Level 1–2 for months because they hold hand-written code too dear and dismiss LLMs as a fad (Alex took ~1 year of deliberate experimentation to reach Level 4). *Fix:* Provide hands-on sandbox projects, structured eval exercises, and explicit unlearning support.
+3. **Signal-to-Noise Filtering:** Know the fluency level of the person giving advice (internal or external influencers) — a Level 5 architect should not uncritically copy advice from a Level 2 prompt influencer.
+4. **The 80/20 Optimum Efficiency Rule:** Not every engineer needs to become Level 6–7. Most product orgs need **broad Level 3 fluency across all knowledge workers**, **strong Level 4 builders in product teams**, and **a handful of genuinely hands-on Level 5 architects** guiding shared patterns.

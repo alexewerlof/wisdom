@@ -1,0 +1,35 @@
+name: Validate Skills & Offline Evals
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: python3 -m pip install pyyaml
+
+      - name: Check shared reference drift
+        run: ./scripts/sync-shared.sh --check
+
+      - name: Run central static skill validator
+        run: ./scripts/validate-skills.py
+
+      - name: Check skill description collisions
+        run: ./evals/run_evals.py collisions --top 10
+
+      - name: Run offline lexical trigger eval
+        run: ./evals/run_evals.py trigger --mode lexical --fail-under 0.85
+
+      - name: Verify quality eval dataset & rubric wiring
+        run: ./evals/run_evals.py quality --dry-run

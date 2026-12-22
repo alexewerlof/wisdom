@@ -1,0 +1,644 @@
+# Golden Trigger / Routing Eval Dataset for wisdom (31 skills + boundary & negative cases)
+#
+# Structure:
+#   id:         Unique kebab-case identifier
+#   category:   positive | boundary | negative
+#   prompt:     Realistic user prompt (as an engineer/leader would actually phrase it)
+#   expected:   Primary expected skill name (or "none" for out-of-scope prompts)
+#   acceptable: Optional list of secondary acceptable skills on genuine border cases
+#   notes:      Why this skill is expected (especially useful for boundary cases)
+
+version: 1
+cases:
+  # ==========================================================================
+  # Pillar 1: Written Collaboration (9 skills x 2 positive = 18)
+  # ==========================================================================
+  - id: trig-dr-01
+    category: positive
+    prompt: "We need to decide between Kafka, RabbitMQ, and AWS SQS for our order events across 4 teams. Can you help me draft an Architecture Decision Record comparing them?"
+    expected: decision-record
+    acceptable: []
+    notes: Explicit multi-team trade-off comparison -> decision-record.
+
+  - id: trig-dr-02
+    category: positive
+    prompt: "Half our teams skip writing ADRs and the ones that do turn into dead cold docs with zero comments. How do we roll out a lightweight ADR Forum and tiered approval process?"
+    expected: decision-record
+    acceptable: []
+    notes: ADR rollout, cold ADRs, tiered approval, ADR Forum moderation.
+
+  - id: trig-poc-01
+    category: positive
+    prompt: "We're debating whether DuckDB can handle our analytics queries fast enough, but nobody has real benchmarks. Help me scope a 1-week time-boxed spike with clear success criteria so it doesn't leak into production."
+    expected: poc
+    acceptable: []
+    notes: Time-boxed empirical spike with hypothesis and teardown boundary.
+
+  - id: trig-poc-02
+    category: positive
+    prompt: "Review this Proof of Concept plan for testing a new vendor search engine — I'm worried the scope is too wide and lacks a teardown owner."
+    expected: poc
+    acceptable: []
+    notes: Reviewing a PoC plan for scope creep and reversibility.
+
+  - id: trig-tdd-01
+    category: positive
+    prompt: "Product already signed off on the new billing ledger feature. Before we start coding, help me write a Technical Design Document covering the target architecture, APIs, data flow, failure modes, and SLOs."
+    expected: tdd
+    acceptable: []
+    notes: Holistic pre-coding service architecture spec -> tdd.
+
+  - id: trig-tdd-02
+    category: positive
+    prompt: "Can you audit our draft TDD for the notification microservice before architecture review? Make sure dependencies, failure scenarios, and Tech Radar alignment are solid."
+    expected: tdd
+    acceptable: []
+    notes: Pre-review audit of a Technical Design Document.
+
+  - id: trig-prd-01
+    category: positive
+    prompt: "Help me write a lean Product Requirements Document for our self-serve enterprise SSO onboarding, including Non-Goals, user flows, guardrail metrics, and Marty Cagan's Four Risks."
+    expected: prd
+    acceptable: []
+    notes: Product problem, user flows, metrics, Non-Goals -> prd.
+
+  - id: trig-prd-02
+    category: positive
+    prompt: "Our PM handed engineering a 12-page PRD that jumps straight into prescribing UI buttons without validating the user problem. Can you audit it for solution bias?"
+    expected: prd
+    acceptable: []
+    notes: Auditing a PRD for solution bias and unclear outcomes.
+
+  - id: trig-sixpager-01
+    category: positive
+    prompt: "I want to pitch a bold new multi-year marketplace product to our executive team using Amazon's Working Backwards format — a press release, FAQ, and 6-page narrative for a silent-read meeting."
+    expected: six-pager
+    acceptable: []
+    notes: Working Backwards Six-Pager / PR-FAQ narrative.
+
+  - id: trig-sixpager-02
+    category: positive
+    prompt: "Stress-test my PR/FAQ draft before our Study Hall silent read. Cut any weasel words, vague customer claims, or AI-generated fluff."
+    expected: six-pager
+    acceptable: []
+    notes: Stress-testing a PR/FAQ for silent-read review.
+
+  - id: trig-prr-01
+    category: positive
+    prompt: "Our new payments gateway goes live next month and needs to onboard to SRE on-call support. Walk me through a Production Readiness Review checklist to find launch blockers."
+    expected: prr
+    acceptable: []
+    notes: Pre-launch operational readiness audit -> prr.
+
+  - id: trig-prr-02
+    category: positive
+    prompt: "We want to establish an org-wide PRR governance process modeled after Google's SRE engagement model so services prove operational maturity before launch."
+    expected: prr
+    acceptable: [sre-practices]
+    notes: Org-wide PRR governance process.
+
+  - id: trig-radar-01
+    category: positive
+    prompt: "Teams are adopting five different observability SDKs and three message brokers every quarter. How do we set up a living Tech Radar with Adopt, Trial, Assess, and Hold rings?"
+    expected: tech-radar
+    acceptable: []
+    notes: Establishing and governing a living Tech Radar.
+
+  - id: trig-radar-02
+    category: positive
+    prompt: "We want to sunset GraphQL Federation and move it from Adopt to Hold/Deprecated on our Tech Radar while incubating a replacement via ADRs."
+    expected: tech-radar
+    acceptable: [decision-record]
+    notes: Ring promotion/deprecation governance on a Tech Radar.
+
+  - id: trig-rfc-01
+    category: positive
+    prompt: "Leadership wants to gather open-ended feedback from all 500 engineers on revising our engineering career ladder and company engineering values via an RFC."
+    expected: rfc
+    acceptable: []
+    notes: Genuine open-ended org-policy RFC where no specialized format fits.
+
+  - id: trig-rfc-02
+    category: positive
+    prompt: "Someone sent me a sprawling generic RFC trying to combine a product pitch, a database choice, and an API design in one doc — help me review this RFC and figure out whether RFC is even the right format."
+    expected: rfc
+    acceptable: [decision-record]
+    notes: Reviewing an overloaded generic RFC and redirecting to sharper formats.
+
+  - id: trig-av-01
+    category: positive
+    prompt: "Rewrite this AI-generated technical blog draft in Alex Ewerlöf's plain-spoken voice — scrub buzzwords like 'delve', 'seamless', and 'pivotal', cut the fluff by 30%, and keep our real engineering pushback without inventing anecdotes."
+    expected: alex-voice
+    acceptable: []
+    notes: De-AI rewriting and editorial voice polish -> alex-voice.
+
+  - id: trig-av-02
+    category: positive
+    prompt: "Help me write calm, direct peer-review comments on a colleague's technical proposal — no fake praise sandwich or AI slop, just clear blockers, Socratic questions, and constructive alternatives that are blunt on broken assumptions and kind to the author."
+    expected: alex-voice
+    acceptable: []
+    notes: Peer-review editorial tone and anti-slop style -> alex-voice.
+
+  # ==========================================================================
+  # Pillar 2: Reliability Engineering (4 skills x 2 positive = 8)
+  # ==========================================================================
+  - id: trig-slm-01
+    category: positive
+    prompt: "Our team tracks CPU utilization and pod restarts, yet customers complain checkout is broken. Help us model our service consumers, failure symptoms, and design meaningful SLIs with valid vs. total events."
+    expected: service-level-modeling
+    acceptable: []
+    notes: Service boundary modeling, failure symptoms, valid/total SLI design.
+
+  - id: trig-slm-02
+    category: positive
+    prompt: "Help me write a formal YAML Indicator specification for our search latency SLI, handle bimodal GET vs POST latency distributions, and choose the right measurement location on the SLI Compass."
+    expected: service-level-modeling
+    acceptable: []
+    notes: Formal Indicator spec, bimodal percentiles, SLI Compass & measurement locations.
+
+  - id: trig-slo-01
+    category: positive
+    prompt: "Product wants a 99.999% uptime SLO and Sales wants to put the exact same number in our customer contract SLA. Help us set realistic SLO targets, separate internal SLO from legal SLA, and size our error budget."
+    expected: slo-error-budgets
+    acceptable: []
+    notes: SLO target realism, SLO vs SLA separation, error budget sizing.
+
+  - id: trig-slo-02
+    category: positive
+    prompt: "Our static p99 latency threshold alerts wake on-call up every night with false positives. Help us replace them with multi-window error-budget burn-rate alerts and document them in a Service Level Document."
+    expected: slo-error-budgets
+    acceptable: []
+    notes: Multi-window burn-rate alerting and SLD documentation.
+
+  - id: trig-rap-01
+    category: positive
+    prompt: "Our checkout API calls four serial downstream services each at 99.9% SLO. Calculate the composite SLO and help me pick pragmatic resiliency patterns like circuit breakers, retries with jitter, bulkheads, or fallbacks without over-engineering."
+    expected: resilient-architecture-patterns
+    acceptable: []
+    notes: Composite SLO math and distributed resiliency pattern selection.
+
+  - id: trig-rap-02
+    category: positive
+    prompt: "An upstream LLM API randomly hangs for 45 seconds and triggers cascading thread-pool exhaustion across our backend. Should we apply watchdogs, load shedding, queue-based load leveling, or a claim-check pattern?"
+    expected: resilient-architecture-patterns
+    acceptable: []
+    notes: Wrapping flaky dependencies with resiliency patterns.
+
+  - id: trig-sre-01
+    category: positive
+    prompt: "Our SRE team spends 75% of its week on manual ticket toil and holds the pager for code that product devs ship and walk away from. How do we reduce toil below 50%, build incident playbooks, and get leadership buy-in for true SRE culture?"
+    expected: sre-practices
+    acceptable: [ownership-audit]
+    notes: Toil reduction, playbooks, SRE archetypes, stakeholder buy-in.
+
+  - id: trig-sre-02
+    category: positive
+    prompt: "We tried rolling out SLOs twice and failed both times because teams fear being blamed when error budgets burn. Help us build psychological safety, incident training, and overcome SLO adoption obstacles."
+    expected: sre-practices
+    acceptable: []
+    notes: Overcoming SLO adoption obstacles, psychological safety, SRE culture.
+
+  # ==========================================================================
+  # Pillar 3: Technical Leadership (5 skills x 2 positive = 10)
+  # ==========================================================================
+  - id: trig-sprd-01
+    category: positive
+    prompt: "We're debating whether to hire our first Staff Engineer or a Technical Program Manager, and our current Principal acts like an Ivory Tower Architect who never writes code or takes on-call. Help us clarify Staff vs EM vs TPM boundaries."
+    expected: staff-plus-role-design
+    acceptable: []
+    notes: Staff/EM/TPM role boundaries and Ivory Tower Architect audit.
+
+  - id: trig-sprd-02
+    category: positive
+    prompt: "Help me design a fair promotion rubric and interview loop for Senior Staff and Principal Engineers without locking them into rigid Staff Archetype job titles."
+    expected: staff-plus-role-design
+    acceptable: []
+    notes: Staff+ hiring loop, promotion criteria, archetype anti-patterns.
+
+  - id: trig-so-01
+    category: positive
+    prompt: "I just started as a Staff Engineer across five unfamiliar teams. Help me structure my first 100 days using 3L (Look, Listen, Learn) and craft non-defensive discovery questions for my Meet & Greets."
+    expected: staff-onboarding
+    acceptable: []
+    notes: Self-onboarding 100-day plan, 3L, discovery questions.
+
+  - id: trig-so-02
+    category: positive
+    prompt: "I'm hiring a new Principal Engineer into my engineering group next month. Help me put together a manager and buddy onboarding package with an Anchor Team and Access to the Room."
+    expected: staff-onboarding
+    acceptable: []
+    notes: Manager/buddy onboarding package for a new Staff+ hire.
+
+  - id: trig-rci-01
+    category: positive
+    prompt: "As a newly promoted Staff Engineer without direct reports, three teams disagree on our API direction and I keep getting pulled into trivial snacking tasks. How do I reach clarity and exert influence without authority?"
+    expected: reaching-clarity-and-influence
+    acceptable: []
+    notes: 6 Ways Staffs Reach Clarity, influence without authority, avoiding snacking.
+
+  - id: trig-rci-02
+    category: positive
+    prompt: "Audit my Staff Engineer T-POP brag doc and help me figure out how to scale my impact horizontally toward Senior Staff / Principal instead of being a heroic solo coder."
+    expected: reaching-clarity-and-influence
+    acceptable: [staff-plus-role-design]
+    notes: Scaling Staff impact, T-POP brag doc audit.
+
+  - id: trig-etf-01
+    category: positive
+    prompt: "Our weekly Architecture Review Board has turned into a stagnant rubber-stamping committee that slows everyone down. How do we dismantle it and run a time-boxed Ephemeral Taskforce for our observability migration instead?"
+    expected: ephemeral-taskforce
+    acceptable: []
+    notes: Dismantling Technical Committees and running an Ephemeral Taskforce.
+
+  - id: trig-etf-02
+    category: positive
+    prompt: "Help me draft a charter for a 10-week cross-team taskforce to roll out a software catalog, making sure we secure home-team capacity and prevent scope creep or knowledge evaporation when we disband."
+    expected: ephemeral-taskforce
+    acceptable: []
+    notes: Drafting an ETF charter, securing capacity, clean disband handoff.
+
+  - id: trig-fac-01
+    category: positive
+    prompt: "My calendar is fragmented with 24 hours of recurring status meetings every week and engineers get zero deep work. Help us set a Meeting Budget, defragment calendars, and shift rituals to Async Meetings."
+    expected: focus-and-async-communication
+    acceptable: []
+    notes: Meeting Budgets, calendar defragmentation, async meetings.
+
+  - id: trig-fac-02
+    category: positive
+    prompt: "As a VP of Engineering with 180 engineers under me, bad news gets filtered out before reaching me. How do I combine Skip-Levels, Friday Async Report-Downs, and Stay-Interviews, and sharpen my writing for a large audience?"
+    expected: focus-and-async-communication
+    acceptable: []
+    notes: Low-VOD leadership comms toolkit + 3 Levels of Writing / W-N-R equation.
+
+  # ==========================================================================
+  # Pillar 4: Technical Strategy (4 skills x 2 positive = 8)
+  # ==========================================================================
+  - id: trig-ts-01
+    category: positive
+    prompt: "Our CTO wrote a '2026 Tech Strategy' that is basically a list of buzzwords and wishful KPIs like 'be AI-first and 10x faster'. Audit it using Rumelt's Strategy Kernel and help us turn it into a real diagnosis, guiding policy, and coherent actions."
+    expected: tech-strategy
+    acceptable: []
+    notes: Auditing bad strategy fluff with Rumelt's Strategy Kernel.
+
+  - id: trig-ts-02
+    category: positive
+    prompt: "Everyone in leadership uses Vision, Mission, Strategy, OKRs, Roadmaps, and Policies interchangeably, and finance just asked us to shift into war-time FinOps cost-cutting mode. Help us untangle the glossary and draft a coherent strategy."
+    expected: tech-strategy
+    acceptable: []
+    notes: Strategy glossary untangling and peace-time vs war-time strategy.
+
+  - id: trig-lm-01
+    category: positive
+    prompt: "Should we build our own feature-flagging and identity system or buy SaaS? Walk me through mapping our capabilities on a Wardley Map and Pace Layers (SOI, SOD, SOR) to find architectural shearing seams."
+    expected: landscape-mapping
+    acceptable: []
+    notes: Wardley Maps, Pace Layering, build-vs-buy, shearing seams.
+
+  - id: trig-lm-02
+    category: positive
+    prompt: "We're a traditional hardware company transitioning to software- and data-driven products, and leadership applies identical uptime NFRs and release processes to experimental prototypes and core billing databases."
+    expected: landscape-mapping
+    acceptable: []
+    notes: Pace-layer-matched NFRs/SLOs and enterprise hardware-to-software maturity.
+
+  - id: trig-tid-01
+    category: positive
+    prompt: "Engineers keep pitching a full TypeScript-to-Go rewrite calling it 'tech debt', while actual painful debt never gets fixed because PMs reject debt tickets. Help us separate Tech Bets from Tech Debt and set up a 10% Tech Debt Day."
+    expected: tech-investment-and-debt
+    acceptable: []
+    notes: Separating Tech Bets from Tech Debt and setting up Tech Debt Day.
+
+  - id: trig-tid-02
+    category: positive
+    prompt: "A senior engineer wants to spend 6 weeks optimizing our serialization layer before we have traffic benchmarks. Help me evaluate this for premature optimization using the 3T's and mature optimization rules."
+    expected: tech-investment-and-debt
+    acceptable: []
+    notes: Filtering premature optimization with 3T's and 8 Mature Optimization rules.
+
+  - id: trig-acc-01
+    category: positive
+    prompt: "Our CEO hired a big consultancy to roll out SAFe, the Spotify Model, and Kubernetes simultaneously across 30 teams in 6 months. Help me audit this transformation for Cargo Culting (VSI) and Point A to Point D skipping."
+    expected: anti-cargo-cult-transformation
+    acceptable: []
+    notes: VSI Cargo Cult audit and Point A->D digital transformation diagnosis.
+
+  - id: trig-acc-02
+    category: positive
+    prompt: "Leadership wants to copy Google's OKRs and DORA metric targets verbatim because 'that's what elite tech companies do'. Help me stress-test whether this is shallow imitation versus grounded problem solving."
+    expected: anti-cargo-cult-transformation
+    acceptable: []
+    notes: Challenging imported Big-Tech best practices via VSI cargo-cult lens.
+
+  # ==========================================================================
+  # Pillar 5: Organizational Architecture (3 skills x 2 positive = 6)
+  # ==========================================================================
+  - id: trig-oa-01
+    category: positive
+    prompt: "Every outage turns into finger-pointing between Product Dev, a separate QA team, Release Managers, and Ops. Help us audit our Ownership Trio (Knowledge, Mandate, Responsibility) and identify which Broken Ownership archetypes we have."
+    expected: ownership-audit
+    acceptable: []
+    notes: Ownership Trio diagnostic, 6 Broken Ownership archetypes, title fragmentation.
+
+  - id: trig-oa-02
+    category: positive
+    prompt: "Our frontend team is held accountable for checkout conversion KPIs, yet another team owns the slow payment API they depend on and refuses to prioritize fixes. How do we align responsibility with control?"
+    expected: ownership-audit
+    acceptable: []
+    notes: Responsibility vs control mismatch and single-consumer dependencies.
+
+  - id: trig-otd-01
+    category: positive
+    prompt: "Shipping a simple customer feature requires coordinating across 6 functional silo teams (iOS, Web, Backend, Data, QA, Ops), and one backend team has ballooned to 19 specialists. Help us compare Kebab vs Cake org topology and team sizing."
+    expected: org-topology-design
+    acceptable: []
+    notes: Kebab vs Cake org shape, team sizing, functional silos.
+
+  - id: trig-otd-02
+    category: positive
+    prompt: "We have 7 management layers between our CTO and engineers, causing severe telephone-game distortion and org bloat. Quantify our Vertical Organizational Distance (VOD/DTT) and plan a reorg without J-curve panic."
+    expected: org-topology-design
+    acceptable: []
+    notes: VOD/HOD/DTT hierarchy loss, org bloat, reorg J-curve planning.
+
+  - id: trig-ps-01
+    category: positive
+    prompt: "Our central platform team mandated everyone migrate onto their internal deployment tool, so product teams are secretly building Shadow IT on AWS behind their backs while platform tickets sit in a 3-week queue. Apply Washing Machine vs Laundry Room."
+    expected: platform-strategy
+    acceptable: []
+    notes: Central vs bespoke platform, Shadow IT, ticketing walls, mandates.
+
+  - id: trig-ps-02
+    category: positive
+    prompt: "Should we spin up a dedicated central ML/data platform team right now for our 40-engineer org, or let teams keep bespoke tooling? Help us run Platform-as-a-Product without premature platformization."
+    expected: platform-strategy
+    acceptable: [landscape-mapping]
+    notes: Premature platformization and Platform-as-a-Product decision matrix.
+
+  # ==========================================================================
+  # Pillar 6: AI Systems Engineering (6 skills x 2 positive = 12)
+  # ==========================================================================
+  - id: trig-asa-01
+    category: positive
+    prompt: "We're designing an AI customer-support system and can't decide between prompt caching (CAG), vector RAG, GraphRAG, SKILL files, MCP tools, or local browser AI, nor when to use Instruct vs Thinking models. Help us architect it with Inversion of Control."
+    expected: ai-systems-architecture
+    acceptable: []
+    notes: Model selection, CAG/RAG/SKILL/MCP/RLM topology, Cloud vs Edge, IoC.
+
+  - id: trig-asa-02
+    category: positive
+    prompt: "Our LLM app has brittle prompt logic doing routing, JSON parsing, and retries all inside one giant system prompt. Walk me through applying the 30 AI Systems Engineering Patterns to move control flow into deterministic code."
+    expected: ai-systems-architecture
+    acceptable: []
+    notes: 30 AI Systems Engineering Patterns and moving logic out of prompts.
+
+  - id: trig-asf-01
+    category: positive
+    prompt: "Threat-model our autonomous support agent against OWASP LLM Top 10 and Agentic Top 10 — especially indirect prompt injection, PII leakage, excessive agency, MCP tool poisoning, and Denial of Wallet."
+    expected: ai-security-and-firewall
+    acceptable: []
+    notes: OWASP LLM & Agentic Top 10 threat modeling.
+
+  - id: trig-asf-02
+    category: positive
+    prompt: "Design a 3-tier Swiss-Cheese AI Firewall (regex, fail-open classifier, cross-model judge) that we can roll out in Shadow Mode first, plus safe UX error messages and an LLM tarpit for aggressive scrapers."
+    expected: ai-security-and-firewall
+    acceptable: []
+    notes: AI Firewall 3-tier architecture, Shadow Mode, UX error contracts, tarpits.
+
+  - id: trig-mar-01
+    category: positive
+    prompt: "Our multi-agent coding workflow gets stuck in infinite loops and hallucinates silently. Compare Hierarchy, Blind Consensus, Adversarial Debate + Watchdog, and Tree of Thoughts/Knock-out patterns to make it reliable."
+    expected: multi-agent-reliability
+    acceptable: []
+    notes: 4 Multi-Agent Reliability Patterns and watchdog loops.
+
+  - id: trig-mar-02
+    category: positive
+    prompt: "HTTP 200 metrics say our AI pipeline is healthy, yet answer quality regressed after our last prompt edit. Help us design golden regression evals, semantic drift monitoring, an Arena side-by-side workflow, and granular feedback tags."
+    expected: multi-agent-reliability
+    acceptable: []
+    notes: AI observability, Golden Evals, semantic drift, Arena SBS, feedback flywheel.
+
+  - id: trig-afa-01
+    category: positive
+    prompt: "Our VP wants every engineer 'AI-native' by Q3, but we have no shared rubric. Help us assess teams across the 7 Levels of AI Fluency, fix PM-vs-Engineering AI friction, and design an AI engineer hiring interview."
+    expected: ai-fluency-and-adoption
+    acceptable: []
+    notes: 7 Levels of AI Fluency, PM vs Eng friction, AI hiring loops.
+
+  - id: trig-afa-02
+    category: positive
+    prompt: "We're comparing AI coding tools (Copilot, Cursor, Claude Code, Antigravity) using a Comfort vs Trust lens, and junior engineers are submitting bloated AI slop PRs they don't understand. Help us set coding-tool criteria and cognitive hygiene rules."
+    expected: ai-fluency-and-adoption
+    acceptable: []
+    notes: Coding tool selection via Comfort x Trust matrix and cognitive hygiene.
+
+  - id: trig-slh-01
+    category: positive
+    prompt: "Our local 8B model app takes 40 seconds per follow-up turn and loops calling the same file-read tool four times in a row. Should we pre-summarize attached documents with an extra model call, add an embeddings index, or build prefix-stable handles and deterministic loop guards?"
+    expected: slm-harness
+    acceptable: []
+    notes: Small local model KV-cache prefix stability, lexical handles over embeddings, deterministic loop guards.
+
+  - id: trig-slh-02
+    category: positive
+    prompt: "Users think our local SLM client froze during 30-second generations. Should we add a stepped progress bar showing 'compressing memory' and 'calling tool', or how should we design honest streaming latency UX, decode tok/s stats, and clipped tool schemas?"
+    expected: slm-harness
+    acceptable: []
+    notes: Honest latency UX, schema token budgets, payload clipping for slow small local models.
+
+  - id: trig-lr-01
+    category: positive
+    prompt: "The Thinking toggle doesn't show up for Gemma 4 on our llama.cpp router and LM Studio, and switching models triggers a 4-minute stall when we probe /props?model=. How do we safely probe /props, /api/v1/models, and GGUF chat templates (enable_thinking vs reasoning_effort) without model-ID regexes?"
+    expected: local-runtimes
+    acceptable: []
+    notes: Local runtime capability probing, autoload=false trap, GGUF chat templates, enable_thinking vs reasoning_effort.
+
+  - id: trig-lr-02
+    category: positive
+    prompt: "Our Unsloth Studio server returns 403 on /v1/status with an inference-only API key while /v1/models works, and we also want to integrate Ollama's POST /api/show and Go templates. How should we structure local runtime capability probing and loaded vs. advertised context detection?"
+    expected: local-runtimes
+    acceptable: []
+    notes: Unsloth Studio 401/403 status routes, Ollama POST /api/show + Go templates, loaded vs advertised context.
+
+  # ==========================================================================
+  # Hard Boundary / Sibling Confuser Cases (16)
+  # ==========================================================================
+  - id: bound-rfc-vs-dr
+    category: boundary
+    prompt: "Write an RFC so our org can pick between Postgres and DynamoDB for our new ledger service."
+    expected: rfc
+    acceptable: [decision-record]
+    notes: User explicitly asks for an RFC, so either rfc (which immediately redirects to decision-record) or decision-record directly is appropriate.
+
+  - id: bound-dr-vs-tdd
+    category: boundary
+    prompt: "We already picked Kafka over RabbitMQ last month; now we need to document the full end-to-end event ingestion service architecture, schemas, APIs, failure modes, and SLOs before implementing."
+    expected: tdd
+    acceptable: []
+    notes: Decision already made -> holistic service blueprint belongs in tdd, not decision-record.
+
+  - id: bound-prd-vs-sixpager
+    category: boundary
+    prompt: "We're pitching an unproven 2-year strategic bet to enter a brand-new consumer market and want executives to read a narrative press release from the future customer's perspective before funding discovery."
+    expected: six-pager
+    acceptable: []
+    notes: Pre-discovery future customer narrative / PR-FAQ -> six-pager, not prd.
+
+  - id: bound-slm-vs-slo
+    category: boundary
+    prompt: "We already have a clean, consumer-facing checkout success SLI in Prometheus. Now help us pick a realistic target (99.9% vs 99.95%), choose a 28-day rolling window, and configure fast/slow burn-rate alerts."
+    expected: slo-error-budgets
+    acceptable: []
+    notes: SLI already exists; choosing target, window, and burn-rate alerts -> slo-error-budgets, not service-level-modeling.
+
+  - id: bound-slo-vs-rap
+    category: boundary
+    prompt: "Our checkout SLO requires 99.95%, but our payment vendor only guarantees 99.5% and occasionally spikes to 20s latency. What architectural patterns (fallback, circuit breaker, async queue) can bridge that reliability gap?"
+    expected: resilient-architecture-patterns
+    acceptable: [slo-error-budgets]
+    notes: Bridging a dependency SLO gap with architecture patterns -> resilient-architecture-patterns.
+
+  - id: bound-oa-vs-sre
+    category: boundary
+    prompt: "Our product engineers throw features over the wall to an 'SRE' team that has zero mandate to touch application code or block releases. Diagnose the broken ownership archetypes and role-to-title split."
+    expected: ownership-audit
+    acceptable: [sre-practices]
+    notes: Diagnosing broken ownership archetypes and role-to-title splits -> ownership-audit (closely related to sre-practices).
+
+  - id: bound-otd-vs-ps
+    category: boundary
+    prompt: "Product teams are ignoring our central CI/CD platform team and spinning up their own GitHub Actions pipelines because ticket wait times are 2 weeks. Should we mandate central adoption or rethink our platform model?"
+    expected: platform-strategy
+    acceptable: []
+    notes: Central platform vs Shadow IT / voluntary adoption -> platform-strategy, not org-topology-design.
+
+  - id: bound-sprd-vs-rci
+    category: boundary
+    prompt: "I'm already a Staff Engineer and my role scope is clear, but I'm stuck in an ambiguous cross-org initiative where three teams have conflicting narratives and I have no formal authority over any of them."
+    expected: reaching-clarity-and-influence
+    acceptable: []
+    notes: Operating tactics for reaching clarity without authority -> reaching-clarity-and-influence, not staff-plus-role-design.
+
+  - id: bound-sprd-vs-so
+    category: boundary
+    prompt: "I accepted a Principal Engineer offer and start on Monday. What should my first 30/60/90-day discovery plan and stakeholder Meet & Greet questions look like?"
+    expected: staff-onboarding
+    acceptable: []
+    notes: First-100-day onboarding -> staff-onboarding, not staff-plus-role-design.
+
+  - id: bound-ts-vs-lm
+    category: boundary
+    prompt: "Before writing our technical strategy, help us map which of our internal components are Commodity vs Custom-built and which sit in Systems of Record vs Systems of Innovation."
+    expected: landscape-mapping
+    acceptable: [tech-strategy]
+    notes: Mapping evolution & pace layers -> landscape-mapping.
+
+  - id: bound-tid-vs-acc
+    category: boundary
+    prompt: "An engineering director wants to rewrite our working Ruby monolith in Rust microservices because 'all top tech companies use microservices and Rust'. Is this tech debt, a tech bet, or cargo culting?"
+    expected: tech-investment-and-debt
+    acceptable: [anti-cargo-cult-transformation]
+    notes: Rewrite/tech-bet evaluation with strong cargo-cult overlap -> either tech-investment-and-debt or anti-cargo-cult-transformation.
+
+  - id: bound-asa-vs-mar
+    category: boundary
+    prompt: "Should we use Model Cascading, Blind Consensus voting, and a deterministic Watchdog to stabilize our flaky 3-agent extraction pipeline, and how do we build a golden eval suite for it?"
+    expected: multi-agent-reliability
+    acceptable: [ai-systems-architecture]
+    notes: Multi-agent reliability patterns + watchdogs + golden evals -> multi-agent-reliability.
+
+  - id: bound-asa-vs-asf
+    category: boundary
+    prompt: "Our RAG assistant has access to internal Jira and Slack via MCP, and a user just tricked it into exfiltrating HR salary docs via a hidden prompt inside a ticket comment. How do we contain and firewall this?"
+    expected: ai-security-and-firewall
+    acceptable: []
+    notes: Indirect prompt injection + MCP exfiltration -> ai-security-and-firewall, not ai-systems-architecture.
+
+  - id: bound-fac-vs-otd
+    category: boundary
+    prompt: "We aren't doing a reorg this year, so our 6-layer management hierarchy is staying put. What communication habits (skip-levels, async report-downs, meeting budgets) can shrink information loss right now?"
+    expected: focus-and-async-communication
+    acceptable: [org-topology-design]
+    notes: Shrinking VOD without a reorg via comms rituals -> focus-and-async-communication.
+
+  - id: bound-slh-vs-lr
+    category: boundary
+    prompt: "Our local 12B Q4_K_M model prints <tool_call> JSON as plain text and ignores half of a 60k prompt on a model card that claims 131k context. Check whether this is a llama.cpp --ctx-size, quantization tier, or GGUF chat template problem before rewriting the prompt."
+    expected: local-runtimes
+    acceptable: [slm-harness]
+    notes: Runtime/artifact diagnosis (loaded --ctx-size, quantization tier, GGUF chat template) -> local-runtimes (closely paired with slm-harness).
+
+  - id: bound-asa-vs-slh
+    category: boundary
+    prompt: "We already chose a local 8B model running on laptops instead of Cloud MaaS. Now help us keep our KV-cache prompt prefix byte-identical across turns, stop read-only tool loops with duplicate/cycle checks, and clip verbose MCP payloads without extra LLM calls."
+    expected: slm-harness
+    acceptable: []
+    notes: Topology already decided; local SLM prefix caching, loop guards, and payload clipping -> slm-harness, not ai-systems-architecture.
+
+  - id: bound-av-vs-fac
+    category: boundary
+    prompt: "My technical memo already has the right structure and audience, so I don't need a new template or communication ritual — I need a line-editing pass to strip synthetic LLM clichés, tighten paragraph rhythm, and rewrite the prose in a direct, grounded engineering voice so I spend less time editing."
+    expected: alex-voice
+    acceptable: []
+    notes: Editorial prose rewrite, tone/voice matching, and anti-slop line-editing -> alex-voice, not focus-and-async-communication.
+
+  # ==========================================================================
+  # Negative / Out-of-Scope Cases (8 — should trigger NONE of the 31 skills)
+  # ==========================================================================
+  - id: neg-python-bug
+    category: negative
+    prompt: "Fix this Python KeyError: 'user_id' in my FastAPI route handler when the JWT payload omits optional claims."
+    expected: none
+    acceptable: []
+    notes: Routine language/framework bug fix; no wisdom skill needed.
+
+  - id: neg-sql-query
+    category: negative
+    prompt: "Write a PostgreSQL window function query to compute a 7-day moving average of daily revenue grouped by region."
+    expected: none
+    acceptable: []
+    notes: Pure SQL query authoring; out of scope.
+
+  - id: neg-bash-script
+    category: negative
+    prompt: "Give me a bash one-liner using find and gzip to compress log files in /var/log/app older than 14 days."
+    expected: none
+    acceptable: []
+    notes: Pure shell utility question; out of scope.
+
+  - id: neg-git-rebase
+    category: negative
+    prompt: "How do I interactively squash my last 4 git commits and resolve a merge conflict on package-lock.json?"
+    expected: none
+    acceptable: []
+    notes: Basic git CLI operation; out of scope.
+
+  - id: neg-css-layout
+    category: negative
+    prompt: "Why isn't CSS Grid centering my modal dialog vertically inside a flex container in Safari?"
+    expected: none
+    acceptable: []
+    notes: Frontend CSS debugging; out of scope.
+
+  - id: neg-rust-lifetimes
+    category: negative
+    prompt: "Explain why the Rust borrow checker rejects returning a reference to a local String created inside a function."
+    expected: none
+    acceptable: []
+    notes: Language fundamentals question; out of scope.
+
+  - id: neg-docker-build
+    category: negative
+    prompt: "Optimize this multi-stage Dockerfile for a Node 22 TypeScript app so layer caching works properly."
+    expected: none
+    acceptable: []
+    notes: Container build mechanics; out of scope.
+
+  - id: neg-general-trivia
+    category: negative
+    prompt: "Convert 72 degrees Fahrenheit to Celsius and give me a 3-day itinerary for visiting Stockholm in May."
+    expected: none
+    acceptable: []
+    notes: Completely unrelated non-engineering request; must not trigger any skill.

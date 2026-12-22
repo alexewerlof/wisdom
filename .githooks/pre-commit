@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Fast offline pre-commit sanity gate (< 1s, zero LLM/network calls).
+# Enable on any clone with: git config core.hooksPath .githooks
+
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+echo "[pre-commit] Checking shared reference drift..."
+./scripts/sync-shared.sh --check
+
+echo "[pre-commit] Running strict static skill validator..."
+./scripts/validate-skills.py --strict --quiet
