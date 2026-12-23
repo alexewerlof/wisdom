@@ -1,8 +1,16 @@
 # wisdom
 
+<a href="https://alexewerlof.com"><img src="./assets/alex-ewerlof.jpg" alt="Alex Ewerlöf" width="128" align="right" /></a>
+
 **Practical software engineering judgment for your AI workflows** — an Agent Skills monorepo (**31 skills across 6 pillars**) by **[Alex Ewerlöf](https://alexewerlof.com)**.
 
-[Website](https://alexewerlof.com) · [Book: *Reliability Engineering Mindset*](https://blog.alexewerlof.com/p/rem) · [Blog: *Alex Ewerlöf Notes*](https://blog.alexewerlof.com) · [Service Level Toolbox (`srvlvl.com`)](https://srvlvl.com) · [License (Apache-2.0)](#license--terms-of-use)
+[Website](https://alexewerlof.com) · [Blog](https://blog.alexewerlof.com) · [AI Reliability (`ai5nines.com`)](https://ai5nines.com) · [Book: *Reliability Engineering Mindset*](https://blog.alexewerlof.com/p/rem) · [Service Level Toolbox (`srvlvl.com`)](https://srvlvl.com) · [License (Apache-2.0)](#license--terms-of-use)
+
+Hi, I'm Alex. I've been working with computers since 1999 — mostly as a Senior Staff Engineer across the application layer, platforms, and operations, helping hundreds of teams at different companies and advising CTOs and senior leadership along the way. These days I focus on AI system reliability, which I cover in the [ai5nines.com](https://ai5nines.com) newsletter. You can find my podcasts, products, and book on [alexewerlof.com](https://alexewerlof.com), essays on [blog.alexewerlof.com](https://blog.alexewerlof.com), and interactive service-level tools on [srvlvl.com](https://srvlvl.com).
+
+I built this repo to share the practical models, templates, and pre-review checklists I use myself — so your AI workflows behave more like a skeptical peer reviewer and less like a slop generator.
+
+<br clear="right" />
 
 ---
 
@@ -230,9 +238,10 @@ flowchart TD
 
 Created and maintained by **[Alex Ewerlöf](https://alexewerlof.com)** — Senior Staff Engineer, author, and advisor focused on practical reliability engineering, technical leadership, and production AI systems.
 
-- **Website:** [alexewerlof.com](https://alexewerlof.com) — background, talks, podcasts, and advisory availability.
+- **Website:** [alexewerlof.com](https://alexewerlof.com) — background, talks, podcasts, products, book, and advisory availability.
 - **Book:** [*Reliability Engineering Mindset*](https://blog.alexewerlof.com/p/rem) — free online book bridging big-tech SRE theory and everyday engineering reality.
 - **Blog & Newsletter:** [Alex Ewerlöf Notes](https://blog.alexewerlof.com) — long-form essays on SRE, Staff+ leadership, technical strategy, org architecture, and AI systems engineering.
+- **AI Reliability Newsletter:** [ai5nines.com](https://ai5nines.com) — notes and lessons on building reliable production AI systems.
 - **Interactive Tools:** [srvlvl.com](https://srvlvl.com) — the **Service Level Toolbox** (AI architecture assessment for finding SLIs, SLO-to-alert calculator, and uptime/error-budget calculator).
 - **Code & Social:** [GitHub](https://github.com/alexewerlof) · [LinkedIn](https://www.linkedin.com/in/alexewerlof/)
 
