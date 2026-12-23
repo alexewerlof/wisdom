@@ -156,6 +156,13 @@ cases:
     acceptable: []
     notes: Formal Indicator spec, bimodal percentiles, SLI Compass & measurement locations.
 
+  - id: trig-slm-03
+    category: positive
+    prompt: "I'm facilitating a Resilient Architecture Assessment workshop for our Internal Developer Portal team. Help me pitch engineers and leadership, build a Failure Matrix with internal dev consumers, and push back on out-of-the-box Datadog metrics."
+    expected: service-level-modeling
+    acceptable: []
+    notes: SLM workshop facilitation, AI-era/leadership pitches, Failure Matrix, vendor-default convenience bias.
+
   - id: trig-slo-01
     category: positive
     prompt: "Product wants a 99.999% uptime SLO and Sales wants to put the exact same number in our customer contract SLA. Help us set realistic SLO targets, separate internal SLO from legal SLA, and size our error budget."

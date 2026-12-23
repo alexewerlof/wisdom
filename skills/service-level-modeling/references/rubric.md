@@ -29,6 +29,7 @@ Run this audit on a service model and its proposed SLIs before handing them off 
 4. **Degradation overlooked in favor of outage only?** Check whether partial degradation (wrong prices, stale data, high latency for a consumer subgroup) carries higher business risk on the 7-tier business impact ladder than total disruption.
 5. **Trying to model everything at once or confusing KPIs with SLIs?** Flag sprawling models with dozens of SLIs or aspirational quarterly OKRs masquerading as operational SLIs; start small with the highest-impact consumer failures (risk-sorted).
 6. **Event unit vs. Metric unit confusion?** Ensure event units are plural countable units (`requests`, `jobs`) and metric units are omitted on booleans, labels (e.g., HTTP status codes), and dimensionless ratios.
+7. **Vendor-default convenience bias or unvalidated assumptions?** Flag metrics chosen solely because Datadog/Grafana emits them out of the box (call out if dedicated instrumentation is needed for high alert precision), and flag AI-guessed consumer tasks or cost tolerances lacking human validation (`[DATA NEEDED]`).
 
 ---
 

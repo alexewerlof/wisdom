@@ -2,7 +2,13 @@
 
 Failure is central to [service modeling](./service-modeling.md) because it is what we are trying to prevent or bound in order to improve performance and reliability.
 
-A failure has five properties that together describe how unreliability is perceived and prioritized:
+### The 2D Failure Matrix (Grid / Mesh)
+
+Model failures on a 2D intersection grid:
+- **Axis 1 (Consumers / Tasks):** Goal-oriented tasks grouped by consumer type (e.g., paying a bill, tapping a mobile button to open a car boot/trunk, a doctor transcribing a medical session, verifying a piece of text, or an internal dev team deploying via an Internal Developer Portal).
+- **Axis 2 (Providers / Services):** Logical services and their concrete providers (people, systems, technology).
+
+**Failures occur at the intersections** of these edges. Capture all five properties below for every candidate failure intersection:
 
 1. **Symptom:** How the consumer knows that something is broken.
 2. **Consequence:** How that symptom affects the consumer in achieving their goal (their task).
@@ -33,6 +39,12 @@ What are the consequences of the failure for the consumer?
 
 1. The **symptom** is *what* tells the consumer that something is wrong.
 2. The **consequence** is *how* that symptom affects the consumer in achieving their goal (their [Task](./service-modeling.md#task-job-to-be-done)).
+
+Even when a task technically finishes, capture the full consequence spectrum:
+- **Complete task failure:** User cannot complete the goal (e.g., boot stays locked, bill unpaid).
+- **Manual fallback:** User switches to an alternate or manual workflow (higher friction and cost).
+- **Downstream friction:** Delays or complicates subsequent tasks in the journey.
+- **Emotional / reputational hit:** User gets frustrated, loses trust, or curses the company.
 
 ---
 
