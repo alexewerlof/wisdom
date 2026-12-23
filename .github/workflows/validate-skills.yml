@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # need tags for version validation
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -17,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install PyYAML
-        run: python3 -m pip install pyyaml
+        run: python3 -m pip install pyyaml jsonschema
 
       - name: Check shared reference drift
         run: ./scripts/sync-shared.sh --check
@@ -33,3 +35,9 @@ jobs:
 
       - name: Verify quality eval dataset & rubric wiring
         run: ./evals/run_evals.py quality --dry-run
+
+      - name: Check Claude marketplace.json is in sync
+        run: ./scripts/marketplace.py --check
+
+      - name: Validate semantic version vs release tags
+        run: ./scripts/validate-version.py

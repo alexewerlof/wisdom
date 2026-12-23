@@ -23,30 +23,26 @@ Instead of prompting your agent from scratch every time you write a TDD, negotia
 
 ## Quick Install
 
-Works with any [Agent Skills](https://skills.sh)–compatible coding agent (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, Copilot, Pi, etc.).
+Works with any [Agent Skills](https://skills.sh)–compatible coding agent (Codex, Cursor, Antigravity, Gemini CLI, OpenCode, Copilot, Pi, etc.).
 
-### Option 1: Install via `npx skills` (Recommended)
+### Claude Code
 
-Install all 31 skills:
-
-```bash
-npx skills add alexewerlof/wisdom
+```text
+/plugin marketplace add alexewerlof/wisdom
+/plugin install reliability-engineering@wisdom
 ```
 
-Or pick only the skills you need:
+There is one plugin per pillar (see below). Get updates with `/plugin marketplace update wisdom`.
+
+### Any other agent (`npx skills`)
 
 ```bash
-npx skills add alexewerlof/wisdom --skill decision-record
-npx skills add alexewerlof/wisdom --skill service-level-modeling
-npx skills add alexewerlof/wisdom --skill ai-systems-architecture
+npx skills add alexewerlof/wisdom                          # all skills
+npx skills add alexewerlof/wisdom --skill decision-record  # just one
+npx skills add alexewerlof/wisdom -a antigravity           # target a specific agent
 ```
 
-### Option 2: Manual Install
-
-Clone or download this repository and copy any `skills/<skill-name>/` folder into your agent's skills directory:
-
-- **Per-project:** `.agents/skills/<skill-name>/`
-- **Global (user-wide):** `~/.agents/skills/<skill-name>/`
+Prefer to do it by hand? Copy a `skills/<skill-name>/` folder into `.agents/skills/` (project) or `~/.agents/skills/` (global).
 
 ---
 
@@ -242,27 +238,9 @@ Created and maintained by **[Alex Ewerlöf](https://alexewerlof.com)** — Senio
 
 ---
 
-## Contributing & Quality Verification
+## Contributing
 
-This repo dogfoods the **Verifier Box Hierarchy** from [`multi-agent-reliability`](./skills/multi-agent-reliability/references/evals-and-observability.md). If you are contributing a fix, extending a skill, or pointing an AI agent at this repo, read **[`AGENTS.md`](./AGENTS.md)** for the full repo contract and **[`evals/README.md`](./evals/README.md)** for live LLM trigger and A/B quality evaluations.
-
-Enable the repo's offline Git hooks once after cloning (runs `< 1s`, zero API keys, protects direct pushes):
-
-```bash
-git config core.hooksPath .githooks
-```
-
-Or run the offline verification gate manually:
-
-```bash
-./scripts/sync-shared.sh --check                           # Verify shared references have zero drift
-./scripts/validate-skills.py --strict                      # Validate frontmatter, caps, links, orphans & README parity
-./evals/run_evals.py collisions --top 10 --fail-on-high    # Detect overlapping skill trigger descriptions
-./evals/run_evals.py trigger --mode lexical --fail-under 0.85
-./evals/run_evals.py quality --dry-run
-```
-
-Automated PR validation runs via [`.github/workflows/validate-skills.yml`](./.github/workflows/validate-skills.yml).
+Issues and PRs are welcome. Maintenance rules, quality gates and the release process live in **[`AGENTS.md`](./AGENTS.md)**.
 
 ---
 

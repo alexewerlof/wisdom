@@ -9,17 +9,23 @@ export PYTHONDONTWRITEBYTECODE=1
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 cd "$REPO_ROOT"
 
-echo "[pre-push] 1/5 Checking shared reference drift..."
+echo "[pre-push] 1/7 Checking shared reference drift..."
 ./scripts/sync-shared.sh --check
 
-echo "[pre-push] 2/5 Running strict static skill validator..."
+echo "[pre-push] 2/7 Running strict static skill validator..."
 ./scripts/validate-skills.py --strict
 
-echo "[pre-push] 3/5 Checking skill description collisions..."
+echo "[pre-push] 3/7 Checking skill description collisions..."
 ./evals/run_evals.py collisions --top 10 --fail-on-high
 
-echo "[pre-push] 4/5 Running offline lexical trigger eval..."
+echo "[pre-push] 4/7 Running offline lexical trigger eval..."
 ./evals/run_evals.py trigger --mode lexical --fail-under 0.85
 
-echo "[pre-push] 5/5 Verifying quality eval dataset & rubric wiring..."
+echo "[pre-push] 5/7 Verifying quality eval dataset & rubric wiring..."
 ./evals/run_evals.py quality --dry-run
+
+echo "[pre-push] 6/7 Checking Claude marketplace.json is in sync..."
+./scripts/marketplace.py --check
+
+echo "[pre-push] 7/7 Checking semver bump vs latest release tag..."
+./scripts/validate-version.py

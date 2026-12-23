@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "wisdom",
+  "owner": {
+    "name": "Alex Ewerlöf"
+  },
+  "metadata": {
+    "description": "Battle-tested software engineering skills across 6 pillars.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ai-engineering",
+      "description": "AI systems architecture, security, multi-agent reliability, adoption, SLM harnesses and local runtimes.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ai-fluency-and-adoption",
+        "./skills/ai-security-and-firewall",
+        "./skills/ai-systems-architecture",
+        "./skills/local-runtimes",
+        "./skills/multi-agent-reliability",
+        "./skills/slm-harness"
+      ]
+    },
+    {
+      "name": "org-architecture",
+      "description": "Ownership audits, org topology design and platform strategy.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/org-topology-design",
+        "./skills/ownership-audit",
+        "./skills/platform-strategy"
+      ]
+    },
+    {
+      "name": "reliability-engineering",
+      "description": "SLI/SLO/error budget modeling, SRE practices and resilient architecture patterns.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/resilient-architecture-patterns",
+        "./skills/service-level-modeling",
+        "./skills/slo-error-budgets",
+        "./skills/sre-practices"
+      ]
+    },
+    {
+      "name": "tech-leadership",
+      "description": "Staff+ role design, onboarding, influence, taskforces and async communication.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ephemeral-taskforce",
+        "./skills/focus-and-async-communication",
+        "./skills/reaching-clarity-and-influence",
+        "./skills/staff-onboarding",
+        "./skills/staff-plus-role-design"
+      ]
+    },
+    {
+      "name": "tech-strategy",
+      "description": "Tech strategy, landscape mapping, tech investment/debt and anti-cargo-cult transformation.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/anti-cargo-cult-transformation",
+        "./skills/landscape-mapping",
+        "./skills/tech-investment-and-debt",
+        "./skills/tech-strategy"
+      ]
+    },
+    {
+      "name": "work-in-writing",
+      "description": "Decision records, RFCs, PRDs, PRRs, POCs, six-pagers, TDD, tech radar and voice skills for engineering writing.",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/alex-voice",
+        "./skills/decision-record",
+        "./skills/poc",
+        "./skills/prd",
+        "./skills/prr",
+        "./skills/rfc",
+        "./skills/six-pager",
+        "./skills/tdd",
+        "./skills/tech-radar"
+      ]
+    }
+  ]
+}
