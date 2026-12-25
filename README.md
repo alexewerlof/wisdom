@@ -2,13 +2,15 @@
 
 <a href="https://alexewerlof.com"><img src="./assets/alex-ewerlof.jpg" alt="Alex Ewerlöf" width="128" align="right" /></a>
 
-**Practical software engineering judgment for your AI workflows** — an Agent Skills monorepo (**31 skills across 6 pillars**) by **[Alex Ewerlöf](https://alexewerlof.com)**.
+**Practical software engineering judgment for your AI workflows** — an Agent Skills monorepo (**35 skills across 7 pillars**) by **[Alex Ewerlöf](https://alexewerlof.com)**.
 
 [Website](https://alexewerlof.com) · [Blog](https://blog.alexewerlof.com) · [AI Reliability (`ai5nines.com`)](https://ai5nines.com) · [Book: *Reliability Engineering Mindset*](https://blog.alexewerlof.com/p/rem) · [Service Level Toolbox (`srvlvl.com`)](https://srvlvl.com) · [License (Apache-2.0)](#license--terms-of-use)
 
 Hi, I'm Alex. I've been working with computers since 1999 — mostly as a Senior Staff Engineer across the application layer, platforms, and operations, helping hundreds of teams at different companies and advising CTOs and senior leadership along the way. These days I focus on AI system reliability, which I cover in the [ai5nines.com](https://ai5nines.com) newsletter. You can find my podcasts, products, and book on [alexewerlof.com](https://alexewerlof.com), essays on [blog.alexewerlof.com](https://blog.alexewerlof.com), and interactive service-level tools on [srvlvl.com](https://srvlvl.com).
 
 I built this repo to share the practical models, templates, and pre-review checklists I use myself — so your AI workflows behave more like a skeptical peer reviewer and less like a slop generator.
+
+If you find these skills useful, please consider **giving the repo a ⭐ star** and sharing it within your circles — it helps lift our community.
 
 <br clear="right" />
 
@@ -54,7 +56,7 @@ Prefer to do it by hand? Copy a `skills/<skill-name>/` folder into `.agents/skil
 
 ---
 
-## What's Inside (31 skills across 6 pillars)
+## What's Inside (35 skills across 7 pillars)
 
 Jump to a pillar:
 [1. Written Collaboration](#pillar-1-written-collaboration-work-in-writing) ·
@@ -63,6 +65,7 @@ Jump to a pillar:
 [4. Technical Strategy](#pillar-4-technical-strategy-tech-strategy) ·
 [5. Organizational Architecture](#pillar-5-organizational-architecture-org-architecture) ·
 [6. AI Systems Engineering](#pillar-6-ai-systems-engineering-ai-engineering) ·
+[7. Job Hunting](#pillar-7-job-hunting-job-hunting) ·
 [How They Fit Together](#how-the-skills-fit-together)
 
 ---
@@ -156,6 +159,19 @@ AI systems engineering is **distributed systems engineering with a powerful, sto
 
 ---
 
+### Pillar 7: Job Hunting (`job-hunting`)
+
+Separates **career knowledge capture** from **application execution** using one user-owned, machine-readable `candidate-profile.json` (never bundled inside the skills) validated by a zero-dependency Python 3 script. Every downstream skill enforces strict input gates — refusing to hallucinate missing profile facts, missing job descriptions, severe role mismatches, or wrong privacy laws.
+
+| Skill | Focus | Primary Purpose | Best For |
+| --- | --- | --- | --- |
+| [`candidate-profiler`](./skills/candidate-profiler/SKILL.md) | **Career Profile & Validator** | Conduct a one-question-at-a-time STARL career interview, split multi-year tenures into chapters, capture legal privacy jurisdiction, and validate `candidate-profile.json` with a zero-dependency Python 3 validator (`scripts/validate_profile.py`). | Job seekers building/enriching a profile |
+| [`cv-tailor`](./skills/cv-tailor/SKILL.md) | **ATS-Safe Tailored CV** | Generate a grounded 1–2 page Workday/ATS-safe CV from `candidate-profile.json` + a target JD; refuse incomplete/malformed inputs (routing to `candidate-profiler`) and halt honestly on severe profile-to-JD mismatches. | Job seekers tailoring applications |
+| [`interview-prep`](./skills/interview-prep/SKILL.md) | **Recon, Briefing & Mock Drills** | Run 4-stream web reconnaissance (financials, news, Glassdoor/Blind/Levels.fyi/Reddit, interviewer dossiers) and deliver stage-specific briefings (screening, coding, system design, executive, negotiation) + live mock drills using the JD and profile in context. | Candidates preparing for any interview stage |
+| [`candidate-data-erasure`](./skills/candidate-data-erasure/SKILL.md) | **Jurisdiction-Aware Erasure** | Draft statutory post-rejection data erasure notices matching the candidate's verified jurisdiction (GDPR, UK GDPR, CCPA/CPRA, LGPD, India DPDP Act, PIPEDA/Law 25, etc.) across employers, ATS, AI interview recorders, and assessment sub-processors. | Rejected candidates exercising privacy rights |
+
+---
+
 ## How the Skills Fit Together
 
 Real engineering problems rarely stay inside one silo. Technical strategy feeds six-pagers and decision records; TDDs depend on realistic SLOs, resilient patterns, and deterministic AI harnesses; PRRs verify alerts, playbooks, and AI firewalls; and stubborn delivery or reliability pain often traces back to broken ownership, org topology, or platform friction.
@@ -219,6 +235,18 @@ flowchart TD
         SLH <--> LR
         ASA --> ASF
         ASA --> MAR
+    end
+
+    subgraph P7["Pillar 7: Job Hunting"]
+        CP["candidate-profiler<br/>(STARL & candidate-profile.json)"]
+        CVT["cv-tailor<br/>(ATS-Safe Tailored CV)"]
+        IP["interview-prep<br/>(Recon, Briefing & Mock)"]
+        CDE["candidate-data-erasure<br/>(Jurisdiction-Aware Erasure)"]
+        CP --> CVT
+        CVT -.->|"Missing/gap"| CP
+        CVT --> IP
+        CVT --> CDE
+        IP --> CDE
     end
 
     TS -.->|"Feeds vision & bets"| SP

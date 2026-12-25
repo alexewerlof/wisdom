@@ -1,4 +1,4 @@
-# Golden Trigger / Routing Eval Dataset for wisdom (31 skills + boundary & negative cases)
+# Golden Trigger / Routing Eval Dataset for wisdom (35 skills + boundary & negative cases)
 #
 # Structure:
 #   id:         Unique kebab-case identifier
@@ -592,7 +592,80 @@ cases:
     notes: Editorial prose rewrite, tone/voice matching, and anti-slop line-editing -> alex-voice, not focus-and-async-communication.
 
   # ==========================================================================
-  # Negative / Out-of-Scope Cases (8 — should trigger NONE of the 31 skills)
+  # Pillar 7: Job Hunting (4 skills x 2 positive = 8)
+  # ==========================================================================
+  - id: trig-cp-01
+    category: positive
+    prompt: "Interview me one question at a time to excavate my career history with STARL metrics and build a validated candidate-profile.json file I can reuse across job applications."
+    expected: candidate-profiler
+    acceptable: []
+    notes: Interactive STARL career profiling and candidate-profile.json generation -> candidate-profiler.
+
+  - id: trig-cp-02
+    category: positive
+    prompt: "My candidate-profile.json failed validation with timeline gaps, unsplit multi-year tenures, and missing jurisdiction. Help me enrich and fix the JSON profile."
+    expected: candidate-profiler
+    acceptable: []
+    notes: Validating and enriching candidate-profile.json gaps -> candidate-profiler.
+
+  - id: trig-cvt-01
+    category: positive
+    prompt: "Here is my candidate-profile.json and the Staff Platform Engineer job description. Tailor a 1-2 page Workday and ATS-safe CV without banned characters or em-dashes."
+    expected: cv-tailor
+    acceptable: []
+    notes: Tailoring a 1-2 page ATS-safe CV from profile + JD -> cv-tailor.
+
+  - id: trig-cvt-02
+    category: positive
+    prompt: "Check whether my candidate-profile.json actually fits this job ad before writing a resume, and flag any severe mismatch instead of fabricating skills."
+    expected: cv-tailor
+    acceptable: []
+    notes: Profile-to-JD fit check and mismatch gate -> cv-tailor.
+
+  - id: trig-ip-01
+    category: positive
+    prompt: "I got shortlisted for a System Design and Hiring Manager interview next week. Research the company financials, Glassdoor/Blind culture reviews, and my interviewer's background, then give me STARL talking points and reverse questions."
+    expected: interview-prep
+    acceptable: []
+    notes: Company/interviewer web recon + stage-specific interview briefing -> interview-prep.
+
+  - id: trig-ip-02
+    category: positive
+    prompt: "Run a live mock interview for my upcoming coding and salary negotiation rounds using the job description and candidate profile from our chat."
+    expected: interview-prep
+    acceptable: []
+    notes: Stage-specific live mock interview drill -> interview-prep.
+
+  - id: trig-cde-01
+    category: positive
+    prompt: "I just received a job rejection email from a no-reply address. Draft a formal statutory data erasure request for my jurisdiction so they purge my resume, AI interview recordings, and ATS scorecard."
+    expected: candidate-data-erasure
+    acceptable: []
+    notes: Post-rejection jurisdiction-aware data erasure notice -> candidate-data-erasure.
+
+  - id: trig-cde-02
+    category: positive
+    prompt: "A company in Brazil rejected my application and wants to keep me in their talent pool. Help me write an LGPD deletion request covering their ATS and assessment sub-processors."
+    expected: candidate-data-erasure
+    acceptable: []
+    notes: Non-GDPR (LGPD) candidate data deletion notice -> candidate-data-erasure.
+
+  - id: bound-cp-vs-cvt
+    category: boundary
+    prompt: "I don't have a specific job posting yet — I want to document all 12 years of my work history, quantify old achievements, and split my 4-year tenure into chapters inside a clean candidate-profile.json."
+    expected: candidate-profiler
+    acceptable: []
+    notes: Full career capture without a target JD -> candidate-profiler, not cv-tailor.
+
+  - id: bound-ip-vs-cde
+    category: boundary
+    prompt: "They just emailed to say they are moving forward with other candidates after my final system design round. Write a polite reply revoking talent-pool consent and demanding deletion under India's DPDP Act."
+    expected: candidate-data-erasure
+    acceptable: []
+    notes: Post-rejection deletion notice after an interview -> candidate-data-erasure, not interview-prep.
+
+  # ==========================================================================
+  # Negative / Out-of-Scope Cases (8 — should trigger NONE of the 35 skills)
   # ==========================================================================
   - id: neg-python-bug
     category: negative

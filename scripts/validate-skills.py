@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import filecmp
 import json
 import os
@@ -153,7 +154,10 @@ def validate_skill(
     # Walk all files under skill_dir: check symlinks, hidden/unexpected files, UTF-8, emptiness
     all_files: list[Path] = []
     ref_files: list[Path] = []
+    json_files: list[Path] = []
+    script_files: list[Path] = []
     refs_dir = skill_dir / "references"
+    scripts_dir = skill_dir / "scripts"
 
     if not refs_dir.is_dir():
         issues.append(
@@ -191,6 +195,20 @@ def validate_skill(
                     )
                 )
                 continue
+            if (
+                not f.startswith(".")
+                and fp.suffix.lower() == ".py"
+                and scripts_dir in fp.parents
+            ):
+                script_files.append(fp)
+                continue
+            if (
+                not f.startswith(".")
+                and fp.suffix.lower() == ".json"
+                and refs_dir in fp.parents
+            ):
+                json_files.append(fp)
+                continue
             if f.startswith(".") or fp.suffix.lower() != ".md":
                 issues.append(
                     Issue(
@@ -204,6 +222,49 @@ def validate_skill(
             all_files.append(fp)
             if refs_dir in fp.parents:
                 ref_files.append(fp)
+
+    for jp in json_files:
+        rel_jp = jp.relative_to(repo_root).as_posix()
+        try:
+            json_src = jp.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            issues.append(
+                Issue("error", "INVALID_UTF8", rel_jp, f"JSON file is not valid UTF-8: {exc}")
+            )
+            continue
+        if not json_src.strip():
+            issues.append(Issue("error", "EMPTY_FILE", rel_jp, "JSON file is empty"))
+            continue
+        try:
+            json.loads(json_src)
+        except json.JSONDecodeError as exc:
+            issues.append(
+                Issue("error", "INVALID_JSON", rel_jp, f"Invalid JSON: {exc}")
+            )
+
+    for sp in script_files:
+        rel_sp = sp.relative_to(repo_root).as_posix()
+        try:
+            script_src = sp.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            issues.append(
+                Issue("error", "INVALID_UTF8", rel_sp, f"Script is not valid UTF-8: {exc}")
+            )
+            continue
+        if not script_src.strip():
+            issues.append(Issue("error", "EMPTY_FILE", rel_sp, "Python script is empty"))
+            continue
+        try:
+            ast.parse(script_src, filename=rel_sp)
+        except SyntaxError as exc:
+            issues.append(
+                Issue(
+                    "error",
+                    "INVALID_PYTHON_SYNTAX",
+                    rel_sp,
+                    f"Python syntax error on line {exc.lineno}: {exc.msg}",
+                )
+            )
 
     rubric_path = refs_dir / "rubric.md"
     if not rubric_path.is_file():
@@ -674,7 +735,9 @@ def validate_shared_sync(repo_root: Path, issues: list[Issue]) -> None:
                 )
             )
             continue
-        shared_files = sorted(dom_dir.glob("*.md"))
+        shared_files = sorted(
+            [p for p in dom_dir.iterdir() if p.is_file() and p.suffix.lower() in {".md", ".json"}]
+        )
         for skill_name in skill_names:
             if skill_name in seen_skills:
                 issues.append(

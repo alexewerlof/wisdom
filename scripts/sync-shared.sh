@@ -34,6 +34,7 @@ declare -A DOMAIN_SKILLS=(
   ["tech-strategy"]="tech-strategy landscape-mapping tech-investment-and-debt anti-cargo-cult-transformation"
   ["org-architecture"]="ownership-audit org-topology-design platform-strategy"
   ["ai-engineering"]="ai-systems-architecture ai-security-and-firewall multi-agent-reliability ai-fluency-and-adoption slm-harness local-runtimes"
+  ["job-hunting"]="candidate-profiler cv-tailor interview-prep candidate-data-erasure"
 )
 
 drift_found=0
@@ -58,7 +59,7 @@ for domain in "${!DOMAIN_SKILLS[@]}"; do
     ref_dir="$skill_dir/references"
     mkdir -p "$ref_dir"
 
-    for src_file in "$domain_shared_dir"/*.md; do
+    for src_file in "$domain_shared_dir"/*.md "$domain_shared_dir"/*.json; do
       [[ -f "$src_file" ]] || continue
       filename="$(basename "$src_file")"
       dest_file="$ref_dir/$filename"

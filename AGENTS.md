@@ -1,6 +1,6 @@
 # AGENTS.md — Repository Conventions & Engineering Contract
 
-This repository (`wisdom`) is a central **Agent Skills monorepo** maintained by **Alex Ewerlöf**, packaging battle-tested software engineering practices across **6 domain pillars** (`work-in-writing`, `reliability-engineering`, `tech-leadership`, `tech-strategy`, `org-architecture`, `ai-engineering`).
+This repository (`wisdom`) is a central **Agent Skills monorepo** maintained by **Alex Ewerlöf**, packaging battle-tested software engineering practices across **7 domain pillars** (`work-in-writing`, `reliability-engineering`, `tech-leadership`, `tech-strategy`, `org-architecture`, `ai-engineering`, `job-hunting`).
 
 Read this file before adding, editing, or reorganizing skills, shared references, evals, or documentation.
 
@@ -80,7 +80,7 @@ Skills treat **Small Language Models (3B–12B, tight context windows, slow deco
 - **`references/*.md`:**
   - **SLM sweet spot:** **~250–2,000 est. tokens per file** (recommended ≤ 300L, hard error limit 500L). Consolidate micro-files (< 250 tok) to avoid extra round trips; compress/split coarse files (> 2,000 tok) to avoid SLM tool-output clipping.
   - **`references/rubric.md` is mandatory** for every skill. It serves both as the runtime pre-review checklist and as the grading rubric for the Cross-Model LLM Judge in `evals/run_evals.py`.
-- **Markdown-only:** Keep only non-empty UTF-8 `.md` files inside `skills/<skill-name>/` (no hidden files, binaries, or non-markdown artifacts).
+- **Markdown + optional JSON fixtures & stdlib Python scripts:** Keep only non-empty UTF-8 `.md` (and optional `.json` schema/example fixtures) inside `skills/<skill-name>/references/` plus optional zero-dependency Python 3 `.py` scripts under `skills/<skill-name>/scripts/` (no hidden files, binaries, `__pycache__`, or third-party package requirements).
 
 ### Strict Self-Containment (Zero Symlinks, Zero Escaping Links)
 
@@ -103,6 +103,7 @@ Canonical cross-skill files live under `_shared/<domain>/` — one directory per
 - `_shared/tech-strategy/`
 - `_shared/org-architecture/`
 - `_shared/ai-engineering/`
+- `_shared/job-hunting/`
 
 **Golden rule:** Never edit synced shared files directly inside `skills/<skill-name>/references/`. Edit the canonical source in `_shared/<domain>/*.md` and propagate copies with:
 

@@ -34,6 +34,7 @@ PILLARS = {
     "tech-strategy": "Tech strategy, landscape mapping, tech investment/debt and anti-cargo-cult transformation.",
     "org-architecture": "Ownership audits, org topology design and platform strategy.",
     "ai-engineering": "AI systems architecture, security, multi-agent reliability, adoption, SLM harnesses and local runtimes.",
+    "job-hunting": "Career profile building, ATS-safe CV tailoring, interview preparation and jurisdiction-aware candidate data erasure.",
 }
 
 
@@ -64,7 +65,7 @@ def build(version: str) -> dict:
         "name": "wisdom",
         "owner": {"name": "Alex Ewerlöf"},
         "metadata": {
-            "description": "Battle-tested software engineering skills across 6 pillars.",
+            "description": f"Battle-tested software engineering skills across {len(plugins)} pillars.",
             "version": version,
         },
         "plugins": plugins,

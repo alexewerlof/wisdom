@@ -5,14 +5,14 @@
     "name": "Alex Ewerlöf"
   },
   "metadata": {
-    "description": "Battle-tested software engineering skills across 6 pillars.",
-    "version": "1.0.1"
+    "description": "Battle-tested software engineering skills across 7 pillars.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "ai-engineering",
       "description": "AI systems architecture, security, multi-agent reliability, adoption, SLM harnesses and local runtimes.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -25,9 +25,22 @@
       ]
     },
     {
+      "name": "job-hunting",
+      "description": "Career profile building, ATS-safe CV tailoring, interview preparation and jurisdiction-aware candidate data erasure.",
+      "version": "1.1.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/candidate-data-erasure",
+        "./skills/candidate-profiler",
+        "./skills/cv-tailor",
+        "./skills/interview-prep"
+      ]
+    },
+    {
       "name": "org-architecture",
       "description": "Ownership audits, org topology design and platform strategy.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -39,7 +52,7 @@
     {
       "name": "reliability-engineering",
       "description": "SLI/SLO/error budget modeling, SRE practices and resilient architecture patterns.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -52,7 +65,7 @@
     {
       "name": "tech-leadership",
       "description": "Staff+ role design, onboarding, influence, taskforces and async communication.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -66,7 +79,7 @@
     {
       "name": "tech-strategy",
       "description": "Tech strategy, landscape mapping, tech investment/debt and anti-cargo-cult transformation.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [
@@ -79,7 +92,7 @@
     {
       "name": "work-in-writing",
       "description": "Decision records, RFCs, PRDs, PRRs, POCs, six-pagers, TDD, tech radar and voice skills for engineering writing.",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "skills": [

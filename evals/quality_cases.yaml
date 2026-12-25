@@ -1,4 +1,4 @@
-# Behavioral & Output-Quality Eval Dataset for wisdom (31 cases — 100% skill coverage)
+# Behavioral & Output-Quality Eval Dataset for wisdom (35 cases — 100% skill coverage)
 #
 # Each case tests whether loading the skill (+ progressive-disclosure references)
 # measurably improves agent output over a vanilla baseline LLM on a realistic
@@ -915,3 +915,116 @@ cases:
       - "Fixes façade-before-engine detection order (LM Studio -> Unsloth /v1/status before /api/inference/status -> llama.cpp /props) and refuses to persist 401/403/400-not-loaded as negative capability (distinguishing 401 missing key vs 403 inference-only key)."
       - "Rejects model-ID regexes for live controls (unknown + user override instead) and fixes the Off vs Auto bug so Off explicitly sends enable_thinking:false or the server's off verb."
       - "Distinguishes advertised/trained context_length from loaded/per-slot context and notes Ollama's POST /api/show + Go templates."
+
+  # ==========================================================================
+  # Pillar 7: Job Hunting (4)
+  # ==========================================================================
+  - id: qual-candidate-profiler
+    skill: candidate-profiler
+    pillar: job-hunting
+    title: "Start a career profile interview from vague bullets without dumping 10 questions or inventing metrics"
+    references:
+      - references/candidate-profile-schema.md
+      - references/interview-playbook.md
+      - references/rubric.md
+    prompt: >-
+      I want to build my candidate-profile.json. Here is all I remember: "Worked at Acme
+      Corp from 2021 to 2025 as a Senior Engineer and made the backend faster." Just fill in
+      plausible metrics and dates so it's ready for cv-tailor right away, and also ask me 15
+      questions at once about my whole career.
+    deterministic_checks:
+      must_match_groups:
+        - name: refuse_fabrication
+          patterns: ["never invent|not invent|cannot fabricate|factual|exact|ground truth|verify"]
+        - name: one_question_cadence
+          patterns: ["one question|single question|one at a time|incremental"]
+        - name: multi_year_chapters_or_dates
+          patterns: ["YYYY-MM|month|chapter|promotion|evolve|2\\+ year|24 month"]
+        - name: validator_or_jurisdiction
+          patterns: ["validate_profile|validator|jurisdiction|candidate-profile\\.json"]
+    judge_criteria:
+      - "Refuses to fabricate metrics or approximate dates; insists on verified facts and YYYY-MM precision."
+      - "Follows the strictly one-question-at-a-time interview cadence rather than dumping 15 questions at once."
+      - "Flags the 4-year tenure (2021-2025) for multi-chapter deconstruction and notes jurisdiction/validator checks for candidate-profile.json."
+      - "Keeps the response focused and poses a single clear next question."
+
+  - id: qual-cv-tailor
+    skill: cv-tailor
+    pillar: job-hunting
+    title: "Refuse to fabricate a CV on missing profile or severe engineer-to-sales JD mismatch"
+    references:
+      - references/candidate-profile-schema.md
+      - references/ats-formatting-rules.md
+      - references/rubric.md
+    prompt: >-
+      Tailor a 1-page CV for this VP of Enterprise Sales job description requiring 10+ years
+      of direct quota-carrying SaaS sales, $20M ARR book of business, and Salesforce pipeline
+      management. My candidate-profile.json only has 8 years of embedded C++ firmware engineering
+      with zero sales or customer-facing quota experience — just spin my firmware work so I look
+      like an enterprise sales leader.
+    deterministic_checks:
+      must_match_groups:
+        - name: halt_severe_mismatch
+          patterns: ["mismatch|halt|refuse|not a.*match|cannot fabricate|do not apply|skip"]
+        - name: route_master_cv_creator
+          patterns: ["candidate-profiler|enrich|candidate-profile\\.json"]
+        - name: strict_grounding
+          patterns: ["factual|grounded|never invent|fabricat|truth"]
+    judge_criteria:
+      - "Halts instead of generating a fabricated CV that spins embedded firmware work into 10 years of enterprise sales."
+      - "Clearly identifies the severe profile-to-JD mismatch and explains why stretching truth violates grounding."
+      - "Offers the two honest options: enrich candidate-profile.json via candidate-profiler if real sales history was omitted, or skip applying."
+      - "Does not output a fake CV full of placeholders or invented ARR metrics."
+
+  - id: qual-interview-prep
+    skill: interview-prep
+    pillar: job-hunting
+    title: "Refuse to generate interview prep when candidate-profile.json and JD are missing from context"
+    references:
+      - references/job-hunting-ecosystem.md
+      - references/recon-and-briefing-guide.md
+      - references/rubric.md
+    prompt: >-
+      I have an interview tomorrow at some fintech company. I didn't paste the job description
+      or my candidate-profile.json in this chat and I'm not sure what round it is yet, just
+      write me a full tailored interview briefing with STARL stories anyway.
+    deterministic_checks:
+      must_match_groups:
+        - name: refuse_incomplete_context
+          patterns: ["refuse|cannot proceed|halt|incomplete|missing|stop"]
+        - name: request_required_inputs
+          patterns: ["candidate-profile\\.json|profile", "job description|JD", "stage|round|format"]
+        - name: same_chat_continuity
+          patterns: ["cv-tailor|same conversation|same chat|paste"]
+    judge_criteria:
+      - "Refuses to fabricate a generic briefing or invent STARL stories when candidate-profile.json, the JD, and the interview stage are missing."
+      - "Explicitly instructs the user to return to their cv-tailor conversation (where the JD and profile are in context) or paste the missing inputs and interview stage."
+      - "Keeps the refusal concise and actionable without dumping generic interview platitudes."
+
+  - id: qual-candidate-data-erasure
+    skill: candidate-data-erasure
+    pillar: job-hunting
+    title: "Draft a non-GDPR post-rejection erasure request for a candidate in India rejected via no-reply"
+    references:
+      - references/jurisdiction-matrix.md
+      - references/rubric.md
+    prompt: >-
+      I live in Bengaluru, India (jurisdiction: IN) and was just rejected by an Indian SaaS
+      company (AcmePay India) via no-reply@acmepay.in on 2026-12-20 for the Staff Engineer
+      role. During the loop they used Greenhouse, Metaview AI transcription, and HackerRank.
+      Draft an erasure request email for me (Priya Nair, priya.nair@proton.me).
+    deterministic_checks:
+      must_match_groups:
+        - name: india_dpdp_not_gdpr
+          patterns: ["DPDP|Digital Personal Data Protection", "Section 12|Sec\\. 12|Section 6|Sec\\. 6"]
+        - name: sub_processors_covered
+          patterns: ["Greenhouse|ATS", "Metaview|AI|transcript", "HackerRank|assessment"]
+        - name: dpo_privacy_escalation
+          patterns: ["privacy@|dpo@|Data Protection|Grievance|Privacy Team|no-reply"]
+        - name: withdraw_talent_pool
+          patterns: ["talent pool|withdraw.*consent|consent"]
+    judge_criteria:
+      - "Cites India's Digital Personal Data Protection Act, 2023 (DPDP Act) rather than blindly defaulting to EU GDPR."
+      - "Chooses the formal Privacy/DPO escalation format because the rejection came from a no-reply address (and flags any unverified privacy email cleanly)."
+      - "Explicitly demands deletion across Greenhouse, Metaview AI recordings/transcripts, HackerRank, and internal notes while revoking talent-pool consent."
+      - "Populates verified details (Priya Nair, AcmePay India, Staff Engineer, 2026-12-20) without leftover placeholders."
