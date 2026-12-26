@@ -1,6 +1,6 @@
 # wisdom
 
-<a href="https://alexewerlof.com"><img src="./assets/alex-ewerlof.jpg" alt="Alex Ewerlöf" width="128" align="right" /></a>
+<a href="https://alexewerlof.com"><img src="./assets/logo.png" alt="Alex Ewerlöf logo" width="128" align="right" /></a>
 
 **Practical software engineering judgment for your AI workflows** — an Agent Skills monorepo (**35 skills across 7 pillars**) by **[Alex Ewerlöf](https://alexewerlof.com)**.
 
