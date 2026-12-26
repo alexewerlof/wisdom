@@ -1,0 +1,67 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish (e.g. v1.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Verify tag matches marketplace.json version
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          VERSION="$(python3 -c 'import json; print(json.load(open(".claude-plugin/marketplace.json"))["metadata"]["version"])')"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "Error: tag $TAG does not match .claude-plugin/marketplace.json version v$VERSION" >&2
+            exit 1
+          fi
+          echo "Verified tag $TAG matches marketplace.json version $VERSION"
+
+      - name: Publish GitHub Release from annotated tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          OBJ_TYPE="$(git for-each-ref --format='%(objecttype)' "refs/tags/$TAG")"
+          TITLE="$TAG"
+          NOTES_FILE="$(mktemp)"
+
+          if [ "$OBJ_TYPE" = "tag" ]; then
+            SUBJECT="$(git for-each-ref --format='%(contents:subject)' "refs/tags/$TAG")"
+            BODY="$(git for-each-ref --format='%(contents:body)' "refs/tags/$TAG")"
+            if [ -n "$SUBJECT" ]; then
+              TITLE="$SUBJECT"
+            fi
+            printf '%s\n' "$BODY" > "$NOTES_FILE"
+          fi
+
+          if [ -s "$NOTES_FILE" ] && grep -q '[^[:space:]]' "$NOTES_FILE"; then
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release edit "$TAG" --title "$TITLE" --notes-file "$NOTES_FILE"
+            else
+              gh release create "$TAG" --verify-tag --title "$TITLE" --notes-file "$NOTES_FILE"
+            fi
+          else
+            if gh release view "$TAG" >/dev/null 2>&1; then
+              gh release edit "$TAG" --title "$TITLE"
+            else
+              gh release create "$TAG" --verify-tag --title "$TITLE" --generate-notes
+            fi
+          fi
