@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "wisdom",
+  "displayName": "Wisdom",
+  "version": "1.1.1",
+  "description": "Battle-tested software engineering skills across 7 pillars: written collaboration, SRE/SLOs, Staff+ leadership, tech strategy, org architecture, AI systems, and job hunting.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Draft a Technical Design Document (TDD) and audit its failure modes",
+    "Model SLIs, SLOs, and multi-window burn-rate alerts for my service",
+    "Audit our team ownership and platform boundaries for bottlenecks"
+  ],
+  "author": {
+    "name": "Alex Ewerlöf",
+    "url": "https://alexewerlof.com"
+  },
+  "homepage": "https://github.com/alexewerlof/wisdom#readme",
+  "repository": "https://github.com/alexewerlof/wisdom",
+  "license": "Apache-2.0",
+  "keywords": [
+    "software-engineering",
+    "sre",
+    "slo",
+    "architecture",
+    "staff-engineering",
+    "tech-strategy",
+    "org-architecture",
+    "ai-engineering",
+    "adr",
+    "tdd",
+    "prr"
+  ]
+}

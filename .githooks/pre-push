@@ -24,7 +24,7 @@ echo "[pre-push] 4/7 Running offline lexical trigger eval..."
 echo "[pre-push] 5/7 Verifying quality eval dataset & rubric wiring..."
 ./evals/run_evals.py quality --dry-run
 
-echo "[pre-push] 6/7 Checking Claude marketplace.json is in sync..."
+echo "[pre-push] 6/7 Checking plugin manifests are in sync..."
 ./scripts/marketplace.py --check
 
 echo "[pre-push] 7/7 Checking semver bump vs latest release tag..."

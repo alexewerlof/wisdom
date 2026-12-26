@@ -44,6 +44,14 @@ Works with any [Agent Skills](https://skills.sh)–compatible coding agent (Code
 
 There is one plugin per pillar (see below). Get updates with `/plugin marketplace update wisdom`.
 
+### Antigravity
+
+```bash
+agy plugin install https://github.com/alexewerlof/wisdom
+```
+
+Or clone the repo directly into `~/.gemini/config/plugins/wisdom` (global) or `.agents/plugins/wisdom` (project) — every skill installs and toggles together as one `wisdom` plugin. Want only specific skills instead? Use `npx skills add alexewerlof/wisdom --skill <name> -a antigravity`.
+
 ### Any other agent (`npx skills`)
 
 ```bash

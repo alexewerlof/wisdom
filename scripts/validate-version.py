@@ -2,9 +2,9 @@
 """Enforce semantic versioning against git release tags (`vMAJOR.MINOR.PATCH`).
 
 Rules (version = .claude-plugin/marketplace.json metadata.version):
-  1. Version is valid semver and every plugin entry carries the same version.
+  1. Version is valid semver and every plugin entry (plus root plugin.json) carries the same version.
   2. If HEAD carries a v* tag, it must equal v<version>.
-  3. If skills/, _shared/ or the plugin catalog changed since the latest tag
+  3. If skills/, _shared/, .claude-plugin/, or plugin.json changed since the latest tag
      the version must be strictly greater than that tag:
        - a skill was added      -> at least a MINOR bump
        - a skill was removed    -> MAJOR bump
@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-WATCHED = ["skills", "_shared", ".claude-plugin"]
+WATCHED = ["skills", "_shared", ".claude-plugin", "plugin.json"]
 
 
 def git(*args: str) -> str:
@@ -52,6 +52,13 @@ def main() -> int:
     for p in data.get("plugins", []):
         if p.get("version") != version:
             return fail(f"plugin {p.get('name')} version {p.get('version')} != {version}")
+
+    agy_path = ROOT / "plugin.json"
+    if not agy_path.exists():
+        return fail("missing plugin.json (run scripts/marketplace.py)")
+    agy_version = json.loads(agy_path.read_text(encoding="utf-8")).get("version", "")
+    if agy_version != version:
+        return fail(f"plugin.json version {agy_version!r} != {version}")
 
     tags = [t for t in git("tag", "--list", "v*").splitlines() if SEMVER.match(t[1:])]
     if not tags:

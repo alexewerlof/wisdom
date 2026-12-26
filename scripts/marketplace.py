@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Generate / check .claude-plugin/marketplace.json from skills/ + DOMAIN_SKILLS.
+"""Generate / check Claude Code and Antigravity plugin manifests from skills/ + DOMAIN_SKILLS.
 
-One Claude Code plugin per pillar; skills stay in place under skills/ (no moves).
-`metadata.version` is the single source of truth for the repo's semantic version
-and must match the git release tag `v<version>` (see scripts/validate-version.py).
+Generates and schema-validates:
+  - .claude-plugin/marketplace.json  (one Claude Code plugin per pillar)
+  - plugin.json                      (single Antigravity plugin bundling skills/)
+
+Skills stay in place under skills/ (no moves). `metadata.version` in
+.claude-plugin/marketplace.json is the single source of truth for the repo's
+semantic version, mirrored into plugin.json `version`, and must match the git
+release tag `v<version>` (see scripts/validate-version.py).
 
 Usage:
-  ./scripts/marketplace.py                  # rewrite marketplace.json (keeps version)
-  ./scripts/marketplace.py --version 1.2.0  # rewrite and set version
-  ./scripts/marketplace.py --check          # exit 1 if file is stale
+  ./scripts/marketplace.py                  # rewrite manifests (keeps version)
+  ./scripts/marketplace.py --version 1.2.0  # rewrite manifests and set version
+  ./scripts/marketplace.py --check          # exit 1 if any manifest is stale
 
-The output is validated against the official SchemaStore schema for Claude Code
-marketplaces (vendored in scripts/schemas/) before it is written or accepted.
+Outputs are validated against their vendored official JSON schemas in
+scripts/schemas/ before being written or accepted.
 """
 from __future__ import annotations
 
@@ -22,10 +27,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / ".claude-plugin" / "marketplace.json"
-SCHEMA_URL = "https://json.schemastore.org/claude-code-marketplace.json"
-# Vendored copy of the SchemaStore schema (refresh: curl -fsSL $SCHEMA_URL -o <this file>)
-SCHEMA_FILE = ROOT / "scripts" / "schemas" / "claude-code-marketplace.schema.json"
+CLAUDE_OUT = ROOT / ".claude-plugin" / "marketplace.json"
+CLAUDE_SCHEMA_URL = "https://json.schemastore.org/claude-code-marketplace.json"
+# Vendored copy of the SchemaStore schema (refresh: curl -fsSL $CLAUDE_SCHEMA_URL -o <this file>)
+CLAUDE_SCHEMA_FILE = ROOT / "scripts" / "schemas" / "claude-code-marketplace.schema.json"
+
+AGY_OUT = ROOT / "plugin.json"
+AGY_SCHEMA_URL = "https://antigravity.google/schemas/v1/plugin.json"
+# Vendored copy of the Antigravity schema (refresh: curl -fsSL $AGY_SCHEMA_URL -o <this file>)
+AGY_SCHEMA_FILE = ROOT / "scripts" / "schemas" / "antigravity-plugin.schema.json"
+AGY_LOGO = "assets/logo.png"
 
 PILLARS = {
     "work-in-writing": "Decision records, RFCs, PRDs, PRRs, POCs, six-pagers, TDD, tech radar and voice skills for engineering writing.",
@@ -44,14 +55,14 @@ def domain_skills() -> dict[str, list[str]]:
 
 
 def current_version() -> str:
-    if OUT.exists():
-        return json.loads(OUT.read_text())["metadata"]["version"]
+    if CLAUDE_OUT.exists():
+        return json.loads(CLAUDE_OUT.read_text(encoding="utf-8"))["metadata"]["version"]
     return "1.0.0"
 
 
-def build(version: str) -> dict:
+def build_claude(version: str, domains: dict[str, list[str]]) -> dict:
     plugins = []
-    for domain, skills in sorted(domain_skills().items()):
+    for domain, skills in sorted(domains.items()):
         plugins.append({
             "name": domain,
             "description": PILLARS.get(domain, domain),
@@ -61,7 +72,7 @@ def build(version: str) -> dict:
             "skills": [f"./skills/{s}" for s in sorted(skills)],
         })
     return {
-        "$schema": SCHEMA_URL,
+        "$schema": CLAUDE_SCHEMA_URL,
         "name": "wisdom",
         "owner": {"name": "Alex Ewerlöf"},
         "metadata": {
@@ -70,6 +81,55 @@ def build(version: str) -> dict:
         },
         "plugins": plugins,
     }
+
+
+def build_antigravity(version: str, domains: dict[str, list[str]]) -> dict:
+    return {
+        "$schema": AGY_SCHEMA_URL,
+        "name": "wisdom",
+        "displayName": "Wisdom",
+        "version": version,
+        "description": (
+            f"Battle-tested software engineering skills across {len(domains)} pillars: "
+            "written collaboration, SRE/SLOs, Staff+ leadership, tech strategy, "
+            "org architecture, AI systems, and job hunting."
+        ),
+        "logo": AGY_LOGO,
+        "suggestedPrompts": [
+            "Draft a Technical Design Document (TDD) and audit its failure modes",
+            "Model SLIs, SLOs, and multi-window burn-rate alerts for my service",
+            "Audit our team ownership and platform boundaries for bottlenecks",
+        ],
+        "author": {
+            "name": "Alex Ewerlöf",
+            "url": "https://alexewerlof.com",
+        },
+        "homepage": "https://github.com/alexewerlof/wisdom#readme",
+        "repository": "https://github.com/alexewerlof/wisdom",
+        "license": "Apache-2.0",
+        "keywords": [
+            "software-engineering",
+            "sre",
+            "slo",
+            "architecture",
+            "staff-engineering",
+            "tech-strategy",
+            "org-architecture",
+            "ai-engineering",
+            "adr",
+            "tdd",
+            "prr",
+        ],
+    }
+
+
+def validate_doc(doc: dict, schema_file: Path, validator_cls, label: str) -> bool:
+    schema = json.loads(schema_file.read_text(encoding="utf-8"))
+    errors = list(validator_cls(schema).iter_errors(doc))
+    for e in errors:
+        path = "/".join(map(str, e.path)) or "<root>"
+        print(f"SCHEMA ERROR ({label}) at {path}: {e.message[:200]}", file=sys.stderr)
+    return not errors
 
 
 def main() -> int:
@@ -85,28 +145,49 @@ def main() -> int:
     except (OSError, KeyError, ValueError):
         print("Error: existing marketplace.json unreadable; pass --version", file=sys.stderr)
         return 2
-    doc = build(version)
+
     try:
         import jsonschema
     except ImportError:
         print("Error: jsonschema required (python3 -m pip install jsonschema pyyaml).", file=sys.stderr)
         return 2
-    schema = json.loads(SCHEMA_FILE.read_text(encoding="utf-8"))
-    errors = list(jsonschema.Draft7Validator(schema).iter_errors(doc))
-    for e in errors:
-        print(f"SCHEMA ERROR at {'/'.join(map(str, e.path))}: {e.message[:200]}", file=sys.stderr)
-    if errors:
+
+    if not (ROOT / AGY_LOGO).is_file():
+        print(f"Error: Antigravity plugin logo missing at {AGY_LOGO}", file=sys.stderr)
         return 1
-    new = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+    domains = domain_skills()
+    targets = [
+        (CLAUDE_OUT, build_claude(version, domains), CLAUDE_SCHEMA_FILE, jsonschema.Draft7Validator),
+        (AGY_OUT, build_antigravity(version, domains), AGY_SCHEMA_FILE, jsonschema.Draft202012Validator),
+    ]
+
+    ok = True
+    rendered: list[tuple[Path, str]] = []
+    for out_path, doc, schema_file, validator_cls in targets:
+        rel = out_path.relative_to(ROOT).as_posix()
+        if not validate_doc(doc, schema_file, validator_cls, rel):
+            ok = False
+        rendered.append((out_path, json.dumps(doc, indent=2, ensure_ascii=False) + "\n"))
+    if not ok:
+        return 1
+
     if a.check:
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != new:
-            print("STALE: .claude-plugin/marketplace.json - run ./scripts/marketplace.py")
+        stale = False
+        for out_path, new in rendered:
+            rel = out_path.relative_to(ROOT).as_posix()
+            if not out_path.exists() or out_path.read_text(encoding="utf-8") != new:
+                print(f"STALE: {rel} - run ./scripts/marketplace.py")
+                stale = True
+        if stale:
             return 1
-        print("marketplace.json is up to date")
+        print("Plugin manifests (.claude-plugin/marketplace.json, plugin.json) are up to date")
         return 0
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(new, encoding="utf-8")
-    print(f"Wrote {OUT.relative_to(ROOT)} (version {version})")
+
+    for out_path, new in rendered:
+        out_path.parent.mkdir(exist_ok=True)
+        out_path.write_text(new, encoding="utf-8")
+        print(f"Wrote {out_path.relative_to(ROOT)} (version {version})")
     return 0
 
 

@@ -36,7 +36,7 @@ jobs:
       - name: Verify quality eval dataset & rubric wiring
         run: ./evals/run_evals.py quality --dry-run
 
-      - name: Check Claude marketplace.json is in sync
+      - name: Check plugin manifests are in sync
         run: ./scripts/marketplace.py --check
 
       - name: Validate semantic version vs release tags
