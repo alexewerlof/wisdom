@@ -46,11 +46,25 @@ There is one plugin per pillar (see below). Get updates with `/plugin marketplac
 
 ### Antigravity
 
+Clone directly into Antigravity's plugins folder (works in the Antigravity App, IDE, and CLI with no extra tools — every skill installs and toggles together as one `wisdom` plugin):
+
+```bash
+# Global (all workspaces)
+git clone https://github.com/alexewerlof/wisdom.git ~/.gemini/config/plugins/wisdom
+
+# Or project-scoped (current repository only)
+git clone https://github.com/alexewerlof/wisdom.git .agents/plugins/wisdom
+```
+
+Update anytime with `git -C ~/.gemini/config/plugins/wisdom pull` (or restart/refresh Plugins if the UI hasn't picked up the new folder yet).
+
+If you use the Antigravity CLI (`agy`), you can install directly from GitHub instead:
+
 ```bash
 agy plugin install https://github.com/alexewerlof/wisdom
 ```
 
-Or clone the repo directly into `~/.gemini/config/plugins/wisdom` (global) or `.agents/plugins/wisdom` (project) — every skill installs and toggles together as one `wisdom` plugin. Want only specific skills instead? Use `npx skills add alexewerlof/wisdom --skill <name> -a antigravity`.
+Want only specific skills instead of the full bundle? Use `npx skills add alexewerlof/wisdom --skill <name> -a antigravity`.
 
 ### Any other agent (`npx skills`)
 

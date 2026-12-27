@@ -1,3 +1,0 @@
-# Ignore transient eval output transcripts & scorecards
-*.json
-!.gitkeep
